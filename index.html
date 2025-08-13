@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Mystery Box - Standards Alignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background-color: #f8f9fa;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid #9b59b6;
+            padding-bottom: 10px;
+        }
+        .selector-container {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: #34495e;
+            font-size: 18px;
+        }
+        select {
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid #9b59b6;
+            border-radius: 5px;
+            background-color: white;
+            min-width: 300px;
+            cursor: pointer;
+        }
+        select:focus {
+            outline: none;
+            border-color: #8e44ad;
+            box-shadow: 0 0 5px rgba(155, 89, 182, 0.3);
+        }
+        .standards-content {
+            margin-top: 30px;
+            padding: 25px;
+            background-color: #faf5ff;
+            border-left: 5px solid #9b59b6;
+            border-radius: 5px;
+            min-height: 200px;
+        }
+        .standard-item {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .standard-code {
+            font-weight: bold;
+            color: #8e44ad;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        .standard-text {
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+        .activity-note {
+            background-color: #e8f4fd;
+            border: 1px solid #3498db;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            font-style: italic;
+            color: #2980b9;
+        }
+        .loading {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            padding: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>The Mystery Box - Standards Alignment</h1>
+        
+        <div class="activity-note">
+            <strong>Activity Overview:</strong> Students investigate sealed mystery boxes using only indirect evidence, developing scientific inquiry skills and learning proper field journal documentation. This foundational activity introduces the scientific method through open-ended, student-driven investigation.
+        </div>
+
+        <div class="selector-container">
+            <label for="stateSelect">Select Your State Standards:</label>
+            <select id="stateSelect" onchange="showStandards()">
+                <option value="">Choose a state...</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="alabama">Alabama</option>
+                <option value="california">California</option>
+                <option value="colorado">Colorado</option>
+                <option value="florida">Florida</option>
+                <option value="georgia">Georgia</option>
+                <option value="mississippi">Mississippi</option>
+                <option value="north_carolina">North Carolina</option>
+                <option value="ohio">Ohio</option>
+                <option value="pennsylvania">Pennsylvania (STEELS)</option>
+                <option value="texas">Texas (TEKS)</option>
+                <option value="virginia">Virginia</option>
+            </select>
+        </div>
+
+        <div id="standardsContent" class="standards-content">
+            <div class="loading">Select a state to view aligned standards</div>
+        </div>
+    </div>
+
+    <script>
+        const standardsData = {
+            ngss: [
+                {
+                    code: "K-2-ETS1-1",
+                    text: "Ask questions, make observations, and gather information about a situation people want to change to define a simple problem that can be solved through the development of a new or improved object or tool."
+                },
+                {
+                    code: "3-5-ETS1-1",
+                    text: "Define a simple design problem reflecting a need or a want that includes specified criteria for success and constraints on materials, time, or cost."
+                },
+                {
+                    code: "MS-ETS1-1",
+                    text: "Define the criteria and constraints of a design problem with sufficient precision to ensure a successful solution, taking into account relevant scientific principles and potential impacts on people and the natural environment."
+                },
+                {
+                    code: "HS-ETS1-1",
+                    text: "Analyze major global challenges to specify qualitative and quantitative criteria and constraints for solutions that account for societal needs and wants."
+                }
+            ],
+            alabama: [
+                {
+                    code: "9-12.1",
+                    text: "Engage in argument from evidence to support claims in scientific explanations."
+                },
+                {
+                    code: "9-12.2",
+                    text: "Plan and conduct controlled scientific investigations to test hypotheses."
+                },
+                {
+                    code: "9-12.3",
+                    text: "Use mathematical and computational thinking to analyze scientific data and draw conclusions."
+                }
+            ],
+            california: [
+                {
+                    code: "Investigation 1",
+                    text: "Students conduct scientific investigations using appropriate tools and techniques to gather, analyze, and interpret data."
+                },
+                {
+                    code: "Investigation 2",
+                    text: "Students develop hypotheses and design experiments to test predictions."
+                },
+                {
+                    code: "Scientific Method",
+                    text: "Students know how to apply the scientific method to investigate natural phenomena and solve problems."
+                }
+            ],
+            colorado: [
+                {
+                    code: "SC.HS.1.1",
+                    text: "Ask questions, make observations, and gather information to define problems that can be solved through scientific investigation."
+                },
+                {
+                    code: "SC.HS.1.2",
+                    text: "Develop, test, and refine design solutions to complex local and global challenges."
+                },
+                {
+                    code: "SC.HS.2.1",
+                    text: "Scientific knowledge is based on empirical evidence and evolves as new evidence becomes available."
+                }
+            ],
+            florida: [
+                {
+                    code: "SC.912.N.1.1",
+                    text: "Define a problem based on a specific body of knowledge, for example: biology, chemistry, physics, and Earth/space sciences, and do the following: pose questions about the natural world, conduct systematic observations, examine books and other sources of information to see what is already known, review what is known in light of empirical evidence, plan investigations, use tools to gather, analyze, and interpret data, pose answers, explanations, or descriptions of events, generate explanations that explicate or describe natural phenomena (inferences), use appropriate evidence and reasoning to justify these explanations to others, communicate results of scientific investigations, and evaluate the merits of the explanations produced by others."
+                },
+                {
+                    code: "SC.912.N.1.2",
+                    text: "Describe and explain what characterizes science and its methods."
+                },
+                {
+                    code: "SC.912.N.1.3",
+                    text: "Recognize that the strength or usefulness of a scientific claim is evaluated through scientific argumentation, which depends on critical and logical thinking, and the active consideration of alternative scientific explanations to explain the data presented."
+                }
+            ],
+            georgia: [
+                {
+                    code: "SCSh1.a",
+                    text: "Ask questions that can be answered through scientific investigation."
+                },
+                {
+                    code: "SCSh1.b",
+                    text: "Design and conduct scientific investigations using appropriate methodology."
+                },
+                {
+                    code: "SCSh1.c",
+                    text: "Collect, organize, and analyze data using appropriate technology and mathematical skills."
+                },
+                {
+                    code: "SCSh1.d",
+                    text: "Draw conclusions and communicate scientific information in appropriate formats."
+                }
+            ],
+            mississippi: [
+                {
+                    code: "L.1A.1",
+                    text: "Ask scientific questions that can be tested and investigated through scientific inquiry."
+                },
+                {
+                    code: "L.1A.2",
+                    text: "Plan and conduct controlled investigations, including making observations, asking questions, forming hypotheses, and recording data."
+                },
+                {
+                    code: "L.1A.3",
+                    text: "Analyze data from investigations and draw evidence-based conclusions."
+                }
+            ],
+            north_carolina: [
+                {
+                    code: "EEn.1.1.1",
+                    text: "Explain the Earth's role as a body in space and its interactions with other bodies in space."
+                },
+                {
+                    code: "Inquiry.1.1",
+                    text: "Design scientific investigations to answer questions about the natural world."
+                },
+                {
+                    code: "Inquiry.1.2",
+                    text: "Use appropriate tools and techniques to gather, analyze, and interpret data."
+                }
+            ],
+            ohio: [
+                {
+                    code: "SWK.1",
+                    text: "Identify questions that can be answered through scientific investigations."
+                },
+                {
+                    code: "SWK.2",
+                    text: "Design and conduct a scientific investigation."
+                },
+                {
+                    code: "SWK.3",
+                    text: "Use appropriate mathematics, tools and techniques to gather data and information."
+                }
+            ],
+            pennsylvania: [
+                {
+                    code: "3.2.9-12.A",
+                    text: "Apply knowledge of scientific investigation, reasoning, and logic to solve problems."
+                },
+                {
+                    code: "3.2.9-12.B",
+                    text: "Apply appropriate tools and techniques to gather, analyze, and interpret data."
+                },
+                {
+                    code: "3.2.9-12.C",
+                    text: "Recognize and use the elements of scientific inquiry to solve problems."
+                }
+            ],
+            texas: [
+                {
+                    code: "112.36.c.2A",
+                    text: "Know the definition of science and understand that it has limitations, as specified in subsection (b)(2) of this section."
+                },
+                {
+                    code: "112.36.c.2B",
+                    text: "Know that scientific hypotheses are tentative and testable statements that must be capable of being supported or not supported by observational evidence."
+                },
+                {
+                    code: "112.36.c.2C",
+                    text: "Know scientific theories are based on natural and physical phenomena and are capable of being tested by multiple independent researchers."
+                }
+            ],
+            virginia: [
+                {
+                    code: "ES.1",
+                    text: "The student will investigate and understand how to work safely in Earth science environments and use appropriate tools."
+                },
+                {
+                    code: "LS.1",
+                    text: "The student will demonstrate an understanding of scientific reasoning, logic, and the nature of science by planning and conducting investigations."
+                },
+                {
+                    code: "Scientific Method",
+                    text: "Students apply scientific methodology to investigate natural phenomena and solve problems."
+                }
+            ]
+        };
+
+        function showStandards() {
+            const select = document.getElementById('stateSelect');
+            const content = document.getElementById('standardsContent');
+            const selectedState = select.value;
+
+            if (!selectedState) {
+                content.innerHTML = '<div class="loading">Select a state to view aligned standards</div>';
+                return;
+            }
+
+            const standards = standardsData[selectedState];
+            let html = `<h3>${select.options[select.selectedIndex].text} - Aligned Standards</h3>`;
+
+            standards.forEach(standard => {
+                html += `
+                    <div class="standard-item">
+                        <div class="standard-code">${standard.code}</div>
+                        <div class="standard-text">${standard.text}</div>
+                    </div>
+                `;
+            });
+
+            content.innerHTML = html;
+        }
+    </script>
+</body>
+</html>
